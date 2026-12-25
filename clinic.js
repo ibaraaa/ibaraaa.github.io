@@ -205,7 +205,8 @@ html:not(:lang(ja)) .ward .wbar span{font-size:9px;letter-spacing:0}
 }
 @media(max-width:365px){.ward .wlogo svg{display:none}.ward .toolsV>div{display:grid;grid-template-columns:1fr 1fr}}
 `;
-langStyle.textContent+='@media(max-width:680px){.poison .toolsV #queryV{grid-column:1/-1}}';document.head.append(langStyle);
+langStyle.textContent+='@media(max-width:680px){.poison .toolsV #queryV{grid-column:1/-1}}';langStyle.textContent+='.ward .wname .partnerBadge{display:inline-block;vertical-align:middle;margin-left:7px;padding:2px 7px;border:1px solid #df6898;border-radius:999px;background:#fff0f6;color:#93204f;font:700 11px/1.4 system-ui,sans-serif;white-space:nowrap}';
+document.head.append(langStyle);
 const $=s=>document.querySelector(s),on=(s,f)=>$(s).onclick=f,modal=$('dialog'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const anim=(el,frames,time=460)=>el.animate(frames,{duration:reduce.matches?0:time,easing:'cubic-bezier(.2,.75,.2,1)'});
 function show(html,full=false){modal.classList.toggle('full',full);$('#content').innerHTML=(full?'':switcher())+tr(html);if(!modal.open)modal.showModal();modal.scrollTop=0;anim($('#content'),[{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}],320)}
@@ -351,7 +352,7 @@ function ward(c){
  <div class="chartX">
  <div class="wbar"><b>✚　面会カルテ</b><span>MEDICAL RECORD</span><button id="likeX" aria-label="お気に入り">${fav.has(c.slug)?'♥':'♡'}</button></div>
  <div class="wbody"><button id="photoX"><img src="${c.image}" alt="${c.jp}"><span>＋</span></button>
- <div class="winfo"><div class="wname"><small>${c.en}</small><h2 class="${c.jp.length>4?'longJP':''}">${c.jp}</h2></div>
+ <div class="winfo"><div class="wname"><small>${c.en}</small>${['yuan','ragna'].includes(c.slug)?`<span class="partnerBadge"><span aria-hidden="true">♥ </span>${({ja:"お相手有り",ko:"애인 있음",en:"Taken"})[language]}</span>`:""}<h2 class="${c.jp.length>4?'longJP':''}">${c.jp}</h2></div>
  <div class="traits">${traits.filter(Boolean).map(([k,v])=>'<div><b>'+({HAIR:'毛髪',EYES:'瞳',MASK:'仮面'}[k])+'</b><span>'+(/^(右：|Right:|오른쪽 )/.test(v)?v.replace('  ','<br>'):v.split(/  | · /)[0])+'</span></div>').join('')}</div>
  <div class="wtag"><div><i></i>No. ${id}</div><span class="plaster" aria-hidden="true"></span><button id="seal" class="${done?'done':''}">${done?'面会済':'押印する'}</button></div></div>
  <div class="wbtn"><button id="infoX">詳細カルテ　↗</button><button id="copyX">プロンプト　↗</button></div></div>
