@@ -137,7 +137,7 @@ const translations={
   ]
  ]
 };
-const labels=[["全員","전체","All"],["未面会","미면회","Unvisited"],["面会済","면회 완료","Visited"],["お気に入り","즐겨찾기","Favorites"],["面会一覧","면회 명단","Visitors"],["ランダム受付","랜덤 접수","Random"],["作品分類","작품 분류","Collection"],["すべての作品","전체 작품","All collections"],["名前・特徴で検索","이름·특징 검색","Search names or traits"],["該当するカルテがありません。","일치하는 차트가 없어요.","No matching records."],["全員を表示","전체 보기","Show all"],["面会カルテ","면회 차트","Visitor chart"],["押印する","도장 찍기","Stamp"],["詳細カルテ","상세 차트","Details"],["プロンプトを見る","프롬프트 보기","View prompt"],["プロンプト","프롬프트","Prompt"],["受付番号","접수 번호","No."],["前のカルテ","이전 차트","Previous chart"],["次のカルテ","다음 차트","Next chart"],["面会記録","면회 기록","Visit log"],["次の方を呼ぶ","다음 사람 부르기","Call next"],["別のイラスト","다른 일러스트","Next artwork"],["全文をコピー","전체 복사","Copy prompt"],["プロフィール","프로필","Profile"],["コピーしました","복사했어요","Copied"],["選択した文字を長押ししてコピーしてください","선택한 텍스트를 길게 눌러 복사해 주세요.","Press and hold the selected text to copy."],["服装あり","의상 포함","With outfit"],["服装なし","의상 제외","Without outfit"],["閉じる","닫기","Close"],["毛髪","머리","Hair"],["瞳","눈","Eyes"],["仮面","가면","Mask"],["HAIR","머리","Hair"],["EYES","눈","Eyes"],["MASK","가면","Mask"],["BUILD","체형","Build"],["DETAILS","특징","Details"],["FEATURE","특징","Features"],["OUTFIT","의상","Outfit"],["SPECIES","종족","Species"],["HORNS","뿔","Horns"],["APPEARANCE PROMPT","외형 프롬프트","Appearance prompt"],["VISITOR CHECK-IN","면회 접수","CHECK-IN"],["MEDICAL RECORD","진료 기록","MEDICAL RECORD"]];
+const labels=[["男性","남성","Men"],["女性","여성","Women"],["すべて","모두","All"],["性別","성별","Gender"],["全員","전체","All"],["未面会","미면회","Unvisited"],["面会済","면회 완료","Visited"],["お気に入り","즐겨찾기","Favorites"],["面会一覧","면회 명단","Visitors"],["ランダム受付","랜덤 접수","Random"],["作品分類","작품 분류","Collection"],["すべての作品","전체 작품","All collections"],["名前・特徴で検索","이름·특징 검색","Search names or traits"],["該当するカルテがありません。","일치하는 차트가 없어요.","No matching records."],["全員を表示","전체 보기","Show all"],["面会カルテ","면회 차트","Visitor chart"],["押印する","도장 찍기","Stamp"],["詳細カルテ","상세 차트","Details"],["プロンプトを見る","프롬프트 보기","View prompt"],["プロンプト","프롬프트","Prompt"],["受付番号","접수 번호","No."],["前のカルテ","이전 차트","Previous chart"],["次のカルテ","다음 차트","Next chart"],["面会記録","면회 기록","Visit log"],["次の方を呼ぶ","다음 사람 부르기","Call next"],["別のイラスト","다른 일러스트","Next artwork"],["全文をコピー","전체 복사","Copy prompt"],["プロフィール","프로필","Profile"],["コピーしました","복사했어요","Copied"],["選択した文字を長押ししてコピーしてください","선택한 텍스트를 길게 눌러 복사해 주세요.","Press and hold the selected text to copy."],["服装あり","의상 포함","With outfit"],["服装なし","의상 제외","Without outfit"],["閉じる","닫기","Close"],["毛髪","머리","Hair"],["瞳","눈","Eyes"],["仮面","가면","Mask"],["HAIR","머리","Hair"],["EYES","눈","Eyes"],["MASK","가면","Mask"],["BUILD","체형","Build"],["DETAILS","특징","Details"],["FEATURE","특징","Features"],["OUTFIT","의상","Outfit"],["SPECIES","종족","Species"],["HORNS","뿔","Horns"],["APPEARANCE PROMPT","외형 프롬프트","Appearance prompt"],["VISITOR CHECK-IN","면회 접수","CHECK-IN"],["MEDICAL RECORD","진료 기록","MEDICAL RECORD"]];
 let language='ja';
 try{language=localStorage.visitorLanguage||'ja'}catch{}
 if(!['ja','ko','en'].includes(language))language='ja';
@@ -151,7 +151,7 @@ function localize(){
  document.documentElement.lang=language;
  document.querySelector('#close').ariaLabel=t('閉じる');
  cast.forEach((c,i)=>{
-  const src=originals[i], [ko,en]=translations[c.slug], english=src.en[0]+src.en.slice(1).toLowerCase();
+  const src=originals[i], [ko,en]=translations[c.slug]||[[src.ko||src.jp,src.intro,...src.facts.map(x=>x[1])],[src.intro,...src.facts.map(x=>x[1])]], english=src.en[0]+src.en.slice(1).toLowerCase();
   const localized=language==='ko'?ko.slice(1):language==='en'?en:null;
   c.jp=language==='ja'?src.jp:language==='ko'?ko[0]:english;
   c.en=language==='en'?src.jp:src.en;
@@ -179,9 +179,9 @@ document.addEventListener('click',e=>{
 localize();
 const langStyle=document.createElement('style');
 langStyle.textContent=`
-.languages{display:flex;gap:2px;background:#fff9fc;border:2px solid #25182f;border-radius:40px;box-shadow:1px 2px #25182f;padding:3px;align-items:center;width:max-content}
-body.poison .languages button,body.poison dialog .languages button{white-space:nowrap;background:none;border:none;box-shadow:none;margin:0;padding:8px 13px;line-height:1.3;border-radius:28px;color:#25182f;font:bold 14px system-ui,sans-serif}
-body.poison .languages button[aria-pressed=true]{background:#25182f;color:#79ffdb}
+.languages{display:flex;gap:2px;background:var(--milk);border:2px solid var(--ink);border-radius:40px;box-shadow:1px 2px var(--ink);padding:3px;align-items:center;width:max-content}
+body.poison .languages button,body.poison dialog .languages button{white-space:nowrap;background:none;border:none;box-shadow:none;margin:0;padding:8px 13px;line-height:1.3;border-radius:28px;color:var(--ink);font:bold 14px system-ui,sans-serif}
+body.poison .languages button[aria-pressed=true]{background:var(--ink);color:var(--shine)}
 dialog .languages{margin:0 0 18px}
 html:not(:lang(ja)) .ward :is(button,h2,.passName,.deskHead h2,.wbar b,.traits b,.tally),html:not(:lang(ja)) dialog :is(h3,button,dt){font-family:system-ui,sans-serif;font-weight:800;letter-spacing:0}
 html:lang(ko) .ward,html:lang(ko) dialog{word-break:keep-all}
@@ -205,7 +205,7 @@ html:not(:lang(ja)) .ward .wbar span{font-size:9px;letter-spacing:0}
 }
 @media(max-width:365px){.ward .wlogo svg{display:none}.ward .toolsV>div{display:grid;grid-template-columns:1fr 1fr}}
 `;
-langStyle.textContent+='@media(max-width:680px){.poison .toolsV #queryV{grid-column:1/-1}}';langStyle.textContent+='.ward .wname .partnerBadge{display:inline-block;vertical-align:middle;margin-left:7px;padding:2px 7px;border:1px solid #df6898;border-radius:999px;background:#fff0f6;color:#93204f;font:700 11px/1.4 system-ui,sans-serif;white-space:nowrap}';
+langStyle.textContent+='@media(max-width:680px){.poison .toolsV #queryV{grid-column:1/-1}}';langStyle.textContent+='.ward .wname .partnerBadge{display:inline-block;vertical-align:middle;margin-left:7px;padding:2px 7px;border:1px solid var(--light);border-radius:999px;background:var(--milk);color:var(--label);font:700 11px/1.4 system-ui,sans-serif;white-space:nowrap}';
 document.head.append(langStyle);
 const $=s=>document.querySelector(s),on=(s,f)=>$(s).onclick=f,modal=$('dialog'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const anim=(el,frames,time=460)=>el.animate(frames,{duration:reduce.matches?0:time,easing:'cubic-bezier(.2,.75,.2,1)'});
@@ -229,28 +229,28 @@ try{
  localStorage.ibaraLikes=JSON.stringify([...fav]);
 }catch{}
 function choose(i){current=(i+cast.length)%cast.length;ward(cast[current])}
-function bind(){on('#infoX',profile);on('#copyX',()=>promptView());on('#photoX',()=>gallery(0));on('#prevX',()=>choose(current-1));on('#nextX',()=>choose(current+1));on('#likeX',()=>{let k=cast[current].slug;fav.has(k)?fav.delete(k):fav.add(k);try{localStorage.ibaraLikes=JSON.stringify([...fav])}catch{}$('#likeX').textContent=fav.has(k)?'♥':'♡'})}
- const bunny=`<svg viewBox="0 0 90 90" width="74" stroke="#24172f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="white"><path d="M20 40C-3 3 21-12 36 31L54 31C65-11 94 4 71 40C102 95-10 96 20 40Z"/><path fill="#ff65ad" d="M28 41L23 25Q45 15 67 25L62 41Z"/><path stroke="white" d="M40 31H50M45 26V36"/><path d="M27 52l8 8m0-8-8 8M55 52l8 8m0-8-8 8M42 62q3 4 6 0"/><path stroke="#ff85ba" d="M21 65h7m34 0h7"/></svg>`;
-const medicine=`<svg class="rx" aria-hidden="true" viewBox="0 0 300 105" fill="none" stroke="#25182f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+function bind(){on('#infoX',profile);on('#copyX',()=>promptView());on('#photoX',()=>gallery(0));on('#prevX',()=>step(-1));on('#nextX',()=>step(1));on('#likeX',()=>{let k=cast[current].slug;fav.has(k)?fav.delete(k):fav.add(k);try{localStorage.ibaraLikes=JSON.stringify([...fav])}catch{}$('#likeX').textContent=fav.has(k)?'♥':'♡'})}
+ const bunny=`<svg viewBox="0 0 90 90" width="74" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="white"><path d="M20 40C-3 3 21-12 36 31L54 31C65-11 94 4 71 40C102 95-10 96 20 40Z"/><path fill="var(--red)" d="M28 41L23 25Q45 15 67 25L62 41Z"/><path stroke="white" d="M40 31H50M45 26V36"/><path d="M27 52l8 8m0-8-8 8M55 52l8 8m0-8-8 8M42 62q3 4 6 0"/><path stroke="var(--light)" d="M21 65h7m34 0h7"/></svg>`;
+const medicine=`<svg class="rx" aria-hidden="true" viewBox="0 0 300 105" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
 <defs>
 <g id="cap"><rect width="40" height="19" rx="9.5" fill="#fff"/><path d="M20 0H10a9.5 9.5 0 0 0 0 19h10Z" fill="currentColor"/><path d="M7 5h6" stroke="white" stroke-width="2"/></g>
 <g id="tab"><circle r="11" fill="currentColor"/><path d="M-6 6 6-6" stroke-width="2"/></g>
 </defs>
 <g transform="translate(12 12) rotate(-18 32 40)">
-<path d="M17 16h37v9q13 4 13 15v35q0 10-10 10H13Q3 85 3 75V40q0-10 14-15Z" fill="#b3fff1" stroke="white" stroke-width="5"/>
-<rect x="10" y="2" width="51" height="18" rx="5" fill="#ff7bba" stroke="white"/>
+<path d="M17 16h37v9q13 4 13 15v35q0 10-10 10H13Q3 85 3 75V40q0-10 14-15Z" fill="var(--shine)" stroke="white" stroke-width="5"/>
+<rect x="10" y="2" width="51" height="18" rx="5" fill="var(--light)" stroke="white"/>
 <path d="M19 7v8m8-8v8m8-8v8m8-8v8m8-8v8" stroke-width="2"/>
 <path d="M4 38h62v36H4Z" fill="#fff"/>
-<path d="M36 68 22 55c-8-11 7-18 14-8 8-10 22-3 14 8Z" fill="#ff65aa"/>
+<path d="M36 68 22 55c-8-11 7-18 14-8 8-10 22-3 14 8Z" fill="var(--red)"/>
 <path d="M36 51v10m-5-5h10" stroke="white"/>
 </g>
-<path d="M72 52h23l8-9 7 10h16l6-25 9 53 9-65 11 53 8-18h13q9-20 19 0h31" stroke="#ff81bc" stroke-width="3" class="trace"/>
-<g class="floatingRx"><use href="#cap" transform="translate(82 23) rotate(-26)" color="#ff61ac"/><use href="#tab" x="108" y="79" color="#77ffda"/><use href="#cap" transform="translate(172 66) rotate(22)" color="#79ffdb"/><use href="#tab" x="191" y="18" color="#ff7dbb"/></g>
+<path d="M72 52h23l8-9 7 10h16l6-25 9 53 9-65 11 53 8-18h13q9-20 19 0h31" stroke="var(--light)" stroke-width="3" class="trace"/>
+<g class="floatingRx"><use href="#cap" transform="translate(82 23) rotate(-26)" color="var(--red)"/><use href="#tab" x="108" y="79" color="var(--shine)"/><use href="#cap" transform="translate(172 66) rotate(22)" color="var(--shine)"/><use href="#tab" x="191" y="18" color="var(--red)"/></g>
 <g transform="translate(222 8) rotate(15 30 44)"><rect width="61" height="88" rx="8" stroke="white" fill="#a1c6df"/>
 <path d="M30 1v86M1 30h59M1 58h59" stroke-dasharray="3 4" stroke-width="1.5"/>
-<use href="#tab" x="15" y="15" color="#ff7dbb"/><use href="#tab" x="46" y="15" color="white"/>
-<use href="#tab" x="15" y="44" color="white"/><circle cx="46" cy="44" r="10" fill="#25182f" stroke="#fff" stroke-dasharray="3 4"/>
-<use href="#tab" x="15" y="73" color="#ff7dbb"/><use href="#tab" x="46" y="73" color="white"/></g>
+<use href="#tab" x="15" y="15" color="var(--red)"/><use href="#tab" x="46" y="15" color="white"/>
+<use href="#tab" x="15" y="44" color="white"/><circle cx="46" cy="44" r="10" fill="var(--ink)" stroke="#fff" stroke-dasharray="3 4"/>
+<use href="#tab" x="15" y="73" color="var(--red)"/><use href="#tab" x="46" y="73" color="white"/></g>
 </svg>`;
 function scatter(x,y,count=8){
  if(reduce.matches)return;
@@ -283,7 +283,20 @@ qp.delete('group');if(!cast.some(c=>c.slug===qp.get('file')))qp.delete('file');
 history.replaceState(history.state,'',location.pathname+(qp.size?'?'+qp:''));
 
 let term='',segment=0,position=0,origin=-1;
-const segments=['全員','未面会','面会済','♥ お気に入り'];
+const categories=['all','male','female']
+let gender=0
+const inGroup=c=>!gender||c.gender===categories[gender]
+const groupIndices=()=>cast.map((_,i)=>i).filter(i=>inGroup(cast[i]))
+function step(delta){
+ const ids=groupIndices()
+ choose(ids[(ids.indexOf(current)+delta+ids.length)%ids.length])
+}
+function pickFrom(ids){
+ const fresh=ids.filter(i=>!visited.includes(i))
+ const pool=fresh.length?fresh:ids
+ return pool[Math.floor(Math.random()*pool.length)]
+}
+const segments=['すべて','未面会','面会済','♥ お気に入り'];
 function travel(from,to){
  if(!from||!to||reduce.matches)return;
  const a=from.lastBox||from.getBoundingClientRect(),b=to.getBoundingClientRect();
@@ -300,10 +313,13 @@ function reception(back=false){
  el.innerHTML=tr(`<div class="ward lobby">
  <div class="wlogo">${bunny}${switcher()}<button id="drawVisit">ランダム受付</button></div>
  <div class="ledger"><div class="deskHead"><div><small>VISITOR CHECK-IN</small><h2>面会一覧</h2></div>${medicine}<div class="tally">面会済 <b>${String(visited.length).padStart(2,'0')}</b> / ${cast.length}<div><i style="width:${100*visited.length/cast.length}%"></i></div></div></div>
+ <div class="genderTabs" role="group" aria-label="性別">${['全員','男性','女性'].map((s,i)=>'<button aria-pressed="'+(i===gender)+'">'+s+' <small>'+cast.filter(c=>!i||c.gender===categories[i]).length+'</small></button>').join('')}</div>
  <div class="toolsV"><div>${segments.map((s,i)=>'<button aria-pressed="'+(segment===i)+'">'+s+'</button>').join('')}</div><input type="search" id="queryV" placeholder="名前・特徴で検索" aria-label="名前・特徴で検索"></div>
  <div id="roster"></div></div></div>`);
  const search=$('#queryV'),grid=$('#roster'),tabs=[...el.querySelectorAll('.toolsV button')];
  search.value=term;
+ const genders=[...el.querySelectorAll('.genderTabs button')]
+ genders.forEach((b,i)=>b.onclick=()=>{gender=i;genders.forEach(x=>x.setAttribute('aria-pressed',x===b));fill()})
 
 
  function fill(){
@@ -311,14 +327,15 @@ function reception(back=false){
  grid.innerHTML=tr(cast.map((c,i)=>{
  let v=visited.includes(i),liked=fav.has(c.slug);
 
- if(![true,!v,v,liked][segment]||![c.jp,c.en,c.ko,c.search,c.intro,c.reading].join(' ').toLowerCase().includes(q))return '';
+ if(!inGroup(c)||![true,!v,v,liked][segment]||![c.jp,c.en,c.ko,c.search,c.intro,c.reading].join(' ').toLowerCase().includes(q))return '';
  return `<button class="passV" data-v="${i}" aria-label="${c.jp} ${t("面会カルテ")}${v?' 面会済':''}"><div class="passTop"><b>✚ No. ${pad(i)}</b><i></i></div><div class="passImg"><img src="${c.image}" alt="">${v?'<em>面会済</em>':''}${liked?'<strong>♥</strong>':''}</div><div class="passName"><small>${c.en}</small>${c.jp}<span aria-hidden="true" class="miniRx"></span></div></button>`
  }).join('')||'<div class="emptyV">該当するカルテがありません。<button>全員を表示</button></div>');
+ $('#drawVisit').disabled=!grid.querySelector('[data-v]');
  }
  search.oninput=()=>{term=search.value;fill()};
  tabs.forEach((b,i)=>b.onclick=()=>{segment=i;tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));fill()});
- grid.onclick=e=>{const card=e.target.closest('[data-v]');if(card)openVisit(+card.dataset.v);else if(e.target.closest('.emptyV button')){term=search.value='';tabs[0].click()}};
- on('#drawVisit',()=>{const pool=cast.map((c,i)=>i).filter(i=>!visited.includes(i));dispense(()=>openVisit(pool.length?pool[Math.floor(Math.random()*pool.length)]:Math.floor(Math.random()*cast.length)))});
+ grid.onclick=e=>{const card=e.target.closest('[data-v]');if(card)openVisit(+card.dataset.v);else if(e.target.closest('.emptyV button')){term=search.value='';segment=0;genders[0].click();tabs[0].click()}};
+ on('#drawVisit',()=>{const ids=[...grid.querySelectorAll('[data-v]')].map(b=>+b.dataset.v);if(ids.length)dispense(()=>openVisit(pickFrom(ids.filter(i=>inGroup(cast[i])).length?ids.filter(i=>inGroup(cast[i])):groupIndices())))})
  fill();
  const card=grid.querySelector('[data-v="'+origin+'"]');
  if(back){window.scrollTo(0,position);card?.focus({preventScroll:true});if(previous&&card&&origin===current)travel(previous,card.querySelector('img'))}
@@ -363,17 +380,18 @@ function ward(c){
  window.scrollTo(0,0);
  bind();on('#allX',leaveVisit);
  travel(src,$('#photoX img'));
- on('#call',()=>{let pool=cast.map((_,i)=>i).filter(i=>i!==current&&!visited.includes(i));dispense(()=>choose(pool.length?pool[Math.floor(Math.random()*pool.length)]:current+1))});
+ on('#call',()=>dispense(()=>choose(pickFrom(groupIndices().filter(i=>i!==current))??current)))
  on('#seal',()=>{if(!visited.includes(current))visited.push(current);persist();let b=$('#seal');b.classList.add('done');b.textContent=t('面会済');$('.wpg span').textContent=t('面会済')+'　'+visited.length+' / '+cast.length;anim(b,[{transform:'scale(1.5)'},{transform:'scale(.85)'},{transform:'none'}]);reopen=()=>{show('<h3>面会記録　'+id+'</h3><small>'+c.en+'　／　'+c.jp+'</small><p>'+c.intro+'</p><button id="again" class="solid">次の方を呼ぶ</button>');on('#again',()=>{modal.close();$('#call').click()})};reopen()});
  anim($('.wbody'),[{transform:'translateX(10px) rotate(1deg)'},{transform:'none'}],310)
 }
 document.addEventListener('keydown',e=>{
  if(modal.open||e.repeat||!$('#allX'))return;
  if(e.key==='Escape')leaveVisit();
- if(e.key==='ArrowLeft')choose(current-1);
- if(e.key==='ArrowRight')choose(current+1)
+ if(e.key==='ArrowLeft')step(-1);
+ if(e.key==='ArrowRight')step(1)
 });
 window.onpopstate=routeVisit;
 if(qp.has('file'))routeVisit();else reception()
 
 })(cast);
+

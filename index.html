@@ -1,6 +1,99 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>面会一覧</title>
-<link rel="stylesheet" href="clinic.css">
-<body class="poison">
-<div id="extra"><div id="world"></div></div>
-<dialog><button id="close" aria-label="閉じる">×</button><div id="content"></div></dialog>
-<script src="cast.js"></script><script src="clinic.js"></script></body></html>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>面会受付｜Visitor Access</title>
+<script>if(new URLSearchParams(location.search).has('file')||location.hash.length>1)location.replace('visitors.html'+location.search+location.hash)</script>
+<link rel="stylesheet"  href="theme.css?v=violet1"><script src="theme.js?v=violet1"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--milk);font:700 15px system-ui;text-align:center;background:linear-gradient(var(--grid) 1px,transparent 1px) center/36px 36px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) center/36px 36px,radial-gradient(ellipse at 50% 46%,var(--wine),var(--night) 74%);min-height:100svh}
+main{min-height:calc(100svh - 66px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(17px,3svh,36px);padding:24px 12px}
+small,.code,footer{font:700 11px monospace;letter-spacing:.18em;color:var(--shine)}
+h1{font-size:clamp(30px,5svh,48px);letter-spacing:.105em;margin:4px 0 0;font-weight:950;text-shadow:0 2px var(--frame),0 0 24px var(--bloom)}
+.case{width:min(94vw,425px);padding:14px 17px 18px;position:relative;background:linear-gradient(135deg,var(--frame),var(--wine) 35%,var(--deep));border:2px solid var(--red);border-radius:32px;box-shadow:inset 0 3px 0 #ffffff30,inset 0 -6px 0 #12041655,0 8px 0 var(--deep),0 9px 0 var(--frame),0 28px 60px #0006,0 0 46px var(--bloom)}
+.row{display:flex;align-items:center;justify-content:space-between}
+.code{padding:2px 7px 12px;letter-spacing:.12em}
+.code b{font-size:16px}
+.lights{display:flex;gap:6px}
+.lights i{background:var(--light);width:8px;height:8px;border-radius:50%;box-shadow:0 0 8px var(--red)}
+.lights i+i{opacity:.45}.lights i:last-child{opacity:.2}
+.screen{border-radius:20px;padding:14px 16px 19px;background:repeating-linear-gradient(transparent 0 3px,#0002 3px 4px),radial-gradient(var(--wine),var(--night) 70%);border:4px solid var(--night);box-shadow:0 1px 0 var(--light),inset 0 0 0 1px var(--frame);color:var(--light)}
+.pulse{width:100%;height:42px;display:flex;align-items:center;gap:10px;font:bold 19px monospace}
+.pulse svg{flex:1;min-width:0;filter:drop-shadow(0 0 4px var(--red))}
+.pulse path{stroke-dasharray:70 380;animation:ecg 2s linear infinite}
+@keyframes ecg{to{stroke-dashoffset:-450}}
+#scan{background:transparent;color:var(--light);border:none;width:clamp(158px,27svh,244px);aspect-ratio:1;padding:0;margin:12px auto;display:block;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+#scan svg{width:100%;pointer-events:none;filter:drop-shadow(0 0 6px var(--red))}
+#scan:after{position:absolute;content:'';width:96%;height:2px;background:var(--shine);box-shadow:0 0 10px var(--light),0 7px 27px var(--red);top:14%;left:2%;animation:sweep 2.35s ease-in-out alternate infinite}
+@keyframes sweep{to{top:86%}}
+#scan.active:after{animation:sweep 1s linear both}
+#scan.active{color:var(--milk)}
+#scan.ok:after{display:none}
+#msg{font-size:17px;color:var(--milk);margin:4px 0 13px;letter-spacing:.04em}
+.track{margin:auto;width:78%;background:var(--frame);height:6px;mask:repeating-linear-gradient(90deg,black 0 3.2%,transparent 3.2% 4%)}
+.track div{width:0;background:var(--shine);height:100%}
+#scan.active~.track div{width:100%;transition:width 1s linear}
+footer{padding:16px 5px 1px}
+.bars{width:80px;height:16px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 4px,currentColor 4px 8px,transparent 8px 10px,currentColor 10px 12px,transparent 12px 15px)}
+.pill{height:14px;width:32px;border:2px solid currentColor;border-radius:15px;rotate:-26deg;background:linear-gradient(90deg,currentColor 48%,transparent 48%);display:inline-block}
+#skip{display:block;color:var(--milk);text-decoration:none;font-size:14px;letter-spacing:.07em;padding:12px 28px;border-radius:40px;border:1px solid var(--frame);background:var(--deep)}
+#skip:hover{border-color:var(--light)}
+#note,.more{color:var(--shine);font:500 12px system-ui}
+.more{display:block;text-underline-offset:4px;margin-top:9px}
+@media(prefers-reduced-motion:reduce){*,:after{animation:none!important}}
+
+.case{border-color:var(--lilac);background:linear-gradient(145deg,#792dc0,#43196d 40%,#270d47 85%);box-shadow:inset 0 3px #fff4,inset 0 -7px #14012266,0 8px var(--deep),0 10px #ff54aa,0 18px 54px #b944ff66}
+#scan{color:#dcbaff}
+#scan svg{filter:drop-shadow(0 0 7px #b755ff)}
+#scan:after{background:#fff1fa;box-shadow:0 0 5px 2px var(--red),0 4px 22px 5px var(--red)}
+#scan.active svg,.pulse svg{filter:drop-shadow(0 0 7px var(--red))}
+#scan.active,.code b,.pill,.pulse span{color:var(--light)}
+.track div{background:var(--light)}
+#skip{background:linear-gradient(110deg,#fc82c9,#e0acff);color:var(--ink);box-shadow:0 4px #811b78;border:1px solid #ffdfff}
+h1{color:#fff5ff;text-shadow:2px 3px #b42783,0 0 22px #ae41ff}
+</style><body>
+<div class="strip"><div class="sw"></div><select aria-label="Language"><option value="ja">日本語</option><option value="ko">한국어</option><option value="en">EN</option></select></div>
+<main>
+<div><small>✚　 VISITOR ACCESS 　✚</small><h1></h1></div>
+<div class="case"><div class="row code"><b>✚</b> RECEPTION　/　01 <span class="lights"><i></i><i></i><i></i></span></div>
+<div class="screen">
+<div class="pulse"><span>♥ 72</span><svg viewBox="0 0 270 46" fill="none" stroke="currentColor" stroke-width="2"><defs><polyline id="line" points="0,24 39,24 49,15 57,24 75,24 84,4 92,42 100,16 110,24 131,24 144,20 150,24 175,24 185,10 193,39 205,3 212,32 221,24 270,24"/></defs><use href="#line" opacity=".5"/><path d="M0 24H39L49 15 57 24H75L84 4 92 42 100 16 110 24H131L144 20 150 24H175L185 10 193 39 205 3 212 32 221 24H270" stroke="var(--shine)"/></svg></div>
+<button id="scan" aria-describedby="note"><svg viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-linecap="round">
+<path stroke-width="3" d="M12 48V22Q12 12 22 12H48M172 12H198Q208 12 208 22V48M208 172V198Q208 208 198 208H172M48 208H22Q12 208 12 198V172"/>
+<circle cx="110" cy="110" r="101" stroke-dasharray="1 7" opacity=".6" stroke-width="2"/>
+<g stroke-width="5.2" transform="rotate(12 110 110)">
+<path d="M53 65Q75 28 117 34M130 36Q160 43 174 74M178 89C181 110 171 120 189 139M43 132Q49 117 45 98L47 81"/>
+<path d="M50 149C70 116 43 87 70 61Q92 38 124 46M137 50Q170 66 168 100T182 152"/>
+<path d="M60 157Q68 143 68 125M67 111C60 50 117 43 141 68S144 134 174 163"/>
+<path d="M68 167C94 130 61 91 94 72Q113 61 131 74M140 84C154 108 135 130 165 170"/>
+<path d="M78 174C100 138 80 104 92 88S134 74 134 108Q132 151 155 177"/>
+<path d="M88 180Q102 155 99 124M99 113C94 83 124 83 123 106T127 146M130 157L144 183"/>
+<path d="M98 185Q114 154 110 104M115 158Q118 176 131 187M113 178L118 188"/></g></svg></button>
+<div id="msg" aria-live="polite"></div><div class="track"><div></div></div>
+</div><footer class="row"><i class="pill"></i><span id="status">STANDBY</span><i class="bars"></i></footer></div>
+<a id="skip" href="visitors.html"></a>
+<div><div id="note"></div></div></main>
+<script>
+makeSwitch()
+const q=s=>document.querySelector(s),btn=q('#scan'),sel=q('select')
+let timer,done=false
+function t(a,b,c){return ({ja:a,ko:b,en:c})[sel.value]}
+function render(){
+ root.lang=sel.value
+ q('h1').textContent=t('面会受付','면회 접수','Check-in')
+ btn.ariaLabel=q('#msg').textContent=t('指紋マークを長押し','지문을 길게 눌러 주세요','Hold to scan')
+ q('#skip').textContent=t('面会一覧へ','면회 목록','Visitor list')+'　→'
+ q('#note').textContent=t('演出用のスキャンです。指紋は取得しません。','실제 지문은 수집하지 않아요.','Simulation only. No fingerprints collected.')
+
+}
+sel.value=localStorage.visitorLanguage||'ja';render()
+sel.onchange=()=>{localStorage.visitorLanguage=sel.value;render()}
+function start(e){
+ if(done||timer)return
+ if(e.pointerId!==undefined)btn.setPointerCapture(e.pointerId)
+ btn.className='active';q('#status').textContent='SCANNING';q('#msg').textContent=t('認証中…','인증 중…','Scanning…')
+ timer=setTimeout(()=>{done=true;btn.classList.add('ok');q('#msg').textContent=t('✓ 認証完了','✓ 인증 완료','✓ Verified');q('#status').textContent='ACCESS GRANTED';setTimeout(()=>location.assign(q('#skip').href),540)},1000)
+}
+function stop(){if(done)return;clearTimeout(timer);timer=null;btn.className='';q('#status').textContent='STANDBY';render()}
+btn.onpointerdown=start;btn.onpointerup=btn.onpointercancel=btn.onlostpointercapture=btn.onblur=stop
+btn.oncontextmenu=e=>e.preventDefault()
+btn.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();start(e)}};btn.onkeyup=stop
+window.onpageshow=e=>{if(e.persisted)location.reload()}
+</script></body></html>

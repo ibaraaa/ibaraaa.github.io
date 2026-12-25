@@ -1,0 +1,44 @@
+:root,:root[data-tone=violet]{--night:#11081f;--wine:#38135b;--frame:#6926a4;--deep:#240a42;--red:#ff409d;--light:#ff89cc;--shine:#edc7ff;--milk:#fcf4ff;--wash:#fbcdeb;--ink:#260937;--label:#97125a;--grid:#c080ff18;--bloom:#c637ff4d;--lilac:#c295ff}
+body{background:var(--night)}
+.strip,.sw{display:flex;align-items:center;justify-content:center}
+.strip{background:var(--night);border-bottom:1px solid var(--frame);color:var(--milk);position:relative;z-index:5;gap:12px;padding:12px 8px;font:700 13px system-ui}
+.strip a,.strip select{color:var(--milk);background:transparent;font:inherit;text-decoration:none;border:0;cursor:pointer}
+.strip select option{color:black}
+.strip a:hover{color:var(--shine)}
+
+.strip .sw{gap:10px;color:var(--light)}
+.rxmark{height:15px;width:32px;border-radius:20px;box-sizing:border-box;border:2px solid #fff;transform:rotate(-30deg);background:linear-gradient(90deg,var(--red) 0 46%,white 46% 54%,var(--lilac) 54%);box-shadow:0 0 10px var(--bloom)}
+body.poison #extra{background:linear-gradient(var(--grid) 1px,transparent 1px) center/32px 32px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) center/32px 32px,radial-gradient(ellipse at 50% 0%,var(--frame),var(--wine) 45%,var(--night) 92%)}
+body.poison #extra:before{opacity:.1}
+body.poison{color:var(--ink);--hot:var(--light);--mint:var(--shine);--black:var(--ink)}
+.poison .ward button,.poison .chartX,.poison .toolsV{color:var(--ink)}
+.poison .wbtn #copyX{color:var(--milk)}
+.poison .chartX,.poison .deskHead,.poison .ward .passV,.poison .toolsV{border:2px solid var(--light);box-shadow:0 6px 0 var(--ink),0 0 20px var(--bloom)}
+.poison .deskHead{background:var(--deep)}
+.poison .deskHead:after{display:none}
+.poison .wbar,.poison .passV .passTop{background:linear-gradient(115deg,var(--frame),var(--wine));color:var(--milk)}
+.poison .passV .passTop i{filter:brightness(0) invert(1)}
+.poison .ward #likeX{color:var(--milk)}
+.poison .ward #photoX:before{background:repeating-linear-gradient(120deg,var(--shine) 0 8px,var(--light) 8px 16px);opacity:.85}
+.poison .ward #seal.done{color:var(--label)}
+.poison dialog::backdrop{background:var(--bloom)}
+.poison .wlogo svg{filter:drop-shadow(0 0 3px var(--light))}
+.poison .ward .languages button[aria-pressed=true]{color:var(--shine)}
+.poison .ward .wname .partnerBadge{background:var(--wash);color:var(--ink)}
+.poison .strip{position:sticky;top:0}
+.poison .genderTabs{display:flex;gap:8px;padding:12px 14px;background:var(--deep);border-inline:2px solid var(--light)}
+.poison .genderTabs button{margin:0;flex:1;border:1px solid #ac76d4;border-radius:12px;background:#471d69;color:#f5ddff;padding:10px 0;font-size:clamp(12px,3vw,16px);box-shadow:0 3px #13081e;transition:background .2s}
+.poison .genderTabs button[aria-pressed=true]{color:var(--ink);background:linear-gradient(115deg,#ff85c3,#ffb1db);border-color:#ffe5f3;box-shadow:0 3px #b12370,0 0 12px #ff369363}
+.genderTabs small{display:inline-block;border-radius:12px;min-width:19px;background:#1e043c;color:#ffd3eb;font:700 12px/19px monospace}
+.poison .toolsV button[aria-pressed=true]{background:#dbb5ff}
+.poison .passV:nth-child(4n+2) .passTop,.poison .passV:nth-child(4n+3) .passTop{background:linear-gradient(115deg,#a91465,#56144e)}
+.poison .passV .passTop,.poison .wbar{color:#fff}
+.poison .passV .passTop b,.poison .wbar b,.poison .wbar span{color:inherit}
+.poison .passV:nth-child(4n+2),.poison .passV:nth-child(4n+3){--dose:#a657ff}
+.poison .wbtn #infoX,.poison .ward #drawVisit,.poison .ward #allX{background:#ff9bd1}
+.poison .ward .emptyV{color:var(--milk)}
+.poison .ward #drawVisit:disabled{opacity:.5;cursor:default}
+.poison .ward .wname .partnerBadge{color:#8a104e}
+.poison .deskHead{border-bottom:1px solid var(--frame)}
+.poison .tally b,.poison .pulse,.poison .deskHead small{color:var(--light)}
+@media(max-width:500px){.poison .genderTabs{gap:6px;padding:10px 8px}}
